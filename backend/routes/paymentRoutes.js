@@ -19,7 +19,14 @@ function isDemoMode() {
 
 function getSigningSecret(mode) {
   if (mode === 'demo') {
-    return process.env.DEMO_PAYMENT_SECRET || 'scr_demo_fallback_secret';
+    const secret = process.env.DEMO_PAYMENT_SECRET;
+    if (!secret) {
+      throw new Error('DEMO_PAYMENT_SECRET is not configured.');
+    }
+    return secret;
+  }
+  if (!process.env.RAZORPAY_KEY_SECRET) {
+    throw new Error('RAZORPAY_KEY_SECRET is not configured.');
   }
   return process.env.RAZORPAY_KEY_SECRET;
 }

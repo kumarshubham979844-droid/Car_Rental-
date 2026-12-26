@@ -4,6 +4,7 @@
 (function () {
   const TOKEN_KEY = 'scr_token';
   const USER_KEY = 'scr_user';
+  const API_BASE = String(window.SCR_API_BASE || '').replace(/\/+$/, '');
 
   function getToken() {
     return localStorage.getItem(TOKEN_KEY);
@@ -42,7 +43,8 @@
       ...(options.headers || {})
     };
 
-    const res = await fetch(url, { ...options, headers });
+    const fullUrl = /^https?:\/\//i.test(url) ? url : `${API_BASE}${url}`;
+    const res = await fetch(fullUrl, { ...options, headers });
     let data = {};
     try {
       data = await res.json();

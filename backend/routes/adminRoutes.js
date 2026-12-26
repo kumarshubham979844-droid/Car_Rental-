@@ -12,14 +12,28 @@ const { authenticate, requireAdmin } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-// Configure local image upload directory for admin car photos
-const uploadDir = path.join(__dirname, '..', 'uploads', 'cars');
-fs.mkdirSync(uploadDir, { recursive: true });
+// Configure image upload directory (Vercel serverless filesystem is read-only outside /tmp)
+const uploadBase = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.join(__dirname, '..', 'uploads');
+const uploadDir = path.join(uploadBase, 'cars');
+try {
+  fs.mkdirSync(uploadDir, { recursive: true });
+} catch (err) {
+  console.warn('[Upload Dir Warning]', err.message);
+}
+
+const MIME_EXT_MAP = {
+  'image/jpeg': '.jpg',
+  'image/jpg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp'
+};
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, uploadDir),
   filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
+    const ext = MIME_EXT_MAP[file.mimetype] || '.jpg';
     const safeName = `car-${Date.now()}-${Math.round(Math.random() * 1e6)}${ext}`;
     cb(null, safeName);
   }
@@ -29,8 +43,7 @@ const upload = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/jpg'];
-    if (allowed.includes(file.mimetype)) cb(null, true);
+    if (Object.prototype.hasOwnProperty.call(MIME_EXT_MAP, file.mimetype)) cb(null, true);
     else cb(new Error('Only JPG, PNG, and WEBP images are allowed.'));
   }
 });
