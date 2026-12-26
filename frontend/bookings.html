@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings — SmartDrive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </span>
+        <span class="brand-text">Smart<span>Drive</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/#fleet" class="nav-link" data-i18n="nav_fleet">Explore Fleet</a>
+        <a href="/bookings.html" class="nav-link active" data-i18n="nav_bookings">My Bookings</a>
+        <a href="/admin.html" class="nav-link hidden" id="navAdminLink" data-i18n="nav_admin">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिं</button>
+        </div>
+        <div id="headerAuthSlot" style="display:flex;align-items:center;gap:8px;"></div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker" data-i18n="my_bookings_kicker">Trip History</div>
+        <h1 class="section-title" data-i18n="my_bookings_title">My Bookings &amp; Receipts</h1>
+        <p class="section-desc" data-i18n="my_bookings_desc">Track booking confirmations, retry pending payments, print receipts, or rate completed trips.</p>
+      </div>
+      <a href="/#fleet" class="btn btn-primary" data-i18n="nav_fleet">Explore Fleet</a>
+    </div>
+
+    <div class="chip-row" id="bookingFilterChips">
+      <button type="button" class="chip active" data-status="all">All</button>
+      <button type="button" class="chip" data-status="pending">Pending Payment</button>
+      <button type="button" class="chip" data-status="confirmed">Confirmed</button>
+      <button type="button" class="chip" data-status="ongoing">Ongoing</button>
+      <button type="button" class="chip" data-status="completed">Completed</button>
+      <button type="button" class="chip" data-status="cancelled">Cancelled</button>
+    </div>
+
+    <div id="bookingsContainer">
+      <div class="spinner"></div>
+    </div>
+  </main>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="modal-backdrop">
+    <div class="modal wide">
+      <div class="modal-header no-print">
+        <h3>Booking Confirmation Receipt</h3>
+        <button type="button" class="modal-close" id="receiptClose">&times;</button>
+      </div>
+      <div class="modal-body" id="receiptBody"></div>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div id="reviewModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="btn_review">Write Review</h3>
+        <button type="button" class="modal-close" id="reviewClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="reviewCarLabel" style="margin:0 0 10px;font-weight:700;"></p>
+        <form id="reviewForm">
+          <div class="field">
+            <label>Rating</label>
+            <div class="star-picker" id="starPicker">
+              <button type="button" class="star-btn active" data-star="1">★</button>
+              <button type="button" class="star-btn active" data-star="2">★</button>
+              <button type="button" class="star-btn active" data-star="3">★</button>
+              <button type="button" class="star-btn active" data-star="4">★</button>
+              <button type="button" class="star-btn active" data-star="5">★</button>
+            </div>
+          </div>
+          <div class="field mb-16">
+            <label>Your Experience</label>
+            <textarea id="reviewComment" class="textarea" placeholder="Share how the car and booking experience were..." required minlength="5"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/bookings.js"></script>
+</body>
+</html>
